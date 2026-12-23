@@ -1,3 +1,40 @@
 public class Taula {
-    
+    private final Filosof[] comensals;
+    private final Forquilla[] forquilles;
+
+    public Taula(int numFilosofs) {
+        comensals = new Filosof[numFilosofs];
+        forquilles = new Forquilla[numFilosofs];
+
+        for (int i = 0; i < numFilosofs; i++) {
+            forquilles[i] = new Forquilla(i);
+        }
+
+        for (int i = 0; i < numFilosofs; i++) {
+            comensals[i] = new Filosof("Fil" + i);
+            comensals[i].setForquillaEsquerra(forquilles[i]);
+            comensals[i].setForquillaDreta(forquilles[(i + 1) % numFilosofs]);
+        }
+    }
+
+    public void showTaula() {
+        for (Filosof f : comensals) {
+            System.out.printf("Comensal:%s esq:%d dret:%d%n", f.getName(),
+                    f.getForquillaEsquerra().getNum(),
+                    f.getForquillaDreta().getNum());
+        }
+        System.out.println("-----------------------------");
+    }
+
+    public void cridarATaula() {
+        for (Filosof f : comensals) {
+            f.start();
+        }
+    }
+
+    public static void main(String[] args) {
+        Taula t = new Taula(4);
+        t.showTaula();
+        t.cridarATaula();
+    }
 }
